@@ -3,12 +3,12 @@ import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    Alert,
-    FlatList,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View
+  Alert,
+  FlatList,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMedicationStore, type IntakeRecord, type Medication } from '../../core/store/medicationStore';
@@ -428,7 +428,7 @@ export const ProgressAnalysisScreen: React.FC = () => {
             <View className="space-y-3">
               <TouchableOpacity 
                 className={`${cardBgColor} rounded-xl p-4 flex-row items-center shadow-sm`}
-                onPress={() => {/* Navigate to detailed reports */}}
+                onPress={() => router.push('/detailed-reports')}
               >
                 <View className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 items-center justify-center mr-4">
                   <Ionicons 

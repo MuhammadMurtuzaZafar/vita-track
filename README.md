@@ -1,200 +1,158 @@
-# VitaTrack - Medication Tracking & Health Analytics App 💊
+# Vita Track - Supplement & Medication Tracker
 
-A comprehensive React Native application built with Expo for tracking medications, supplements, and analyzing health adherence patterns.
+A comprehensive React Native application built with Expo for tracking supplement and medication intake with advanced analytics and progress monitoring.
 
-## 🚀 Features
+## 🚀 Recent Updates
 
-### 📱 Core Functionality
-- **Medication Management**: Add, edit, and track various types of medications (tablets, capsules, syrups, powders)
-- **Smart Scheduling**: Set custom intake times and frequencies for each medication
-- **Progress Analytics**: Real-time adherence tracking with visual charts and statistics
-- **Data Persistence**: All medication data is saved locally and persists between app sessions
-- **Multi-theme Support**: Light, Dark, and Night mode themes
-- **Internationalization**: Multi-language support ready
+### Analytics & Progress Tracking Features
+- **Advanced Analytics Dashboard**: Complete progress analysis with adherence tracking, weekly patterns, and historical trends
+- **Interactive Charts**: Visual representations of medication adherence using Victory Native charts
+- **Smart Mock Data**: Realistic 90-day historical data with varying adherence patterns for testing analytics features
+- **Comprehensive Progress Metrics**: Individual medication performance tracking with detailed statistics
 
-### 📊 Analytics & Tracking
-- **Weekly Adherence Charts**: Visual representation of medication compliance over time
-- **Real-time Statistics**: Track taken, missed, and pending medications
-- **Individual Medication Progress**: Detailed adherence rates for each medication
-- **Interactive Intake Marking**: Mark medications as taken directly from the analytics screen
-- **Smart Notifications**: Pending medication reminders and status updates
+### Enhanced User Experience  
+- **Improved Navigation**: Streamlined tab navigation with proper screen routing
+- **Modern UI Components**: Clean, accessible interface with proper spacing and typography
+- **Real-time Updates**: Live tracking of medication intake with instant progress updates
+- **Pending Dose Management**: Clear indication of pending medications with easy marking functionality
 
-### 🎨 User Experience
-- **Intuitive Interface**: Clean, medical-app appropriate design
-- **Theme Consistency**: Seamless experience across all app modes
-- **Empty State Handling**: Helpful guidance for new users
-- **Responsive Design**: Optimized for different screen sizes
-- **Smooth Animations**: Professional touch interactions and feedback
+## ✨ Features
 
-## 🛠️ Tech Stack
+- **Medication Management**: Add, edit, and remove medications with detailed information
+- **Intake Tracking**: Mark medications as taken with timestamp tracking
+- **Progress Analytics**: Comprehensive adherence analysis with visual charts
+- **Multi-language Support**: Internationalization ready with i18n
+- **Theme Support**: Light and dark theme options
+- **Secure Storage**: Local data persistence with AsyncStorage
+- **Mock Data**: Pre-populated realistic data for testing and demonstration
+
+## 🛠 Tech Stack
 
 - **Framework**: React Native with Expo
-- **Routing**: Expo Router (file-based routing)
+- **Navigation**: Expo Router (file-based routing)
+- **Styling**: NativeWind (Tailwind CSS for React Native)
 - **State Management**: Zustand
-- **Styling**: NativeWind (TailwindCSS for React Native)
-- **Data Persistence**: AsyncStorage
-- **Icons**: Expo Vector Icons
-- **Type Safety**: TypeScript
+- **Charts**: Victory Native for data visualization
+- **Storage**: AsyncStorage for local data persistence
 - **Internationalization**: react-i18next
+- **Development**: TypeScript, ESLint
 
-## 📦 Installation
+## 📱 Screens
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd vita-track
-   ```
+- **Home**: Overview of today's medications and pending doses
+- **Progress & Analysis**: Detailed analytics with charts and adherence metrics
+- **Settings**: App configuration, theme selection, and language preferences
+- **Detailed Reports**: Comprehensive medication history and trends
+- **Authentication**: Sign in/up screens with phone verification
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## 🚀 Getting Started
 
-3. **Start the development server**
-   ```bash
-   npx expo start
-   ```
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+- Expo CLI
+- iOS Simulator or Android Emulator (or physical device with Expo Go)
 
-4. **Run on your device**
-   - Scan the QR code with Expo Go app (iOS/Android)
-   - Or run on simulator: `npx expo start --ios` or `npx expo start --android`
+### Installation
 
-## �� Project Structure
-
-```
-vita-track/
-├── app/                          # File-based routing
-│   ├── (auth)/                  # Authentication screens
-│   ├── home.tsx                 # Main home screen
-│   ├── progress.tsx             # Progress & Analytics screen
-│   └── settings.tsx             # Settings screen
-├── src/
-│   ├── core/
-│   │   ├── store/              # State management
-│   │   │   ├── medicationStore.ts    # Medication data & logic
-│   │   │   ├── themeStore.ts         # Theme management
-│   │   │   └── languageStore.ts      # Language preferences
-│   │   ├── context/            # React contexts
-│   │   └── i18n/              # Internationalization
-│   └── presentation/
-│       ├── components/         # Reusable UI components
-│       │   ├── common/        # Common UI elements
-│       │   └── forms/         # Form components
-│       └── screens/           # Screen components
-│           ├── HomeScreen.tsx
-│           ├── ProgressAnalysisScreen.tsx
-│           └── ...
-└── assets/                    # Images, fonts, icons
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd vita-track
 ```
 
-## 🔧 Key Components
-
-### Medication Store (`medicationStore.ts`)
-- Manages all medication data with AsyncStorage persistence
-- Handles intake record generation and tracking
-- Provides actions for adding, updating, and removing medications
-
-### Progress Analytics (`ProgressAnalysisScreen.tsx`)
-- Real-time adherence calculations and visualizations
-- Interactive medication intake marking
-- Weekly progress charts with color-coded adherence rates
-- Empty state handling for new users
-
-### Home Screen (`HomeScreen.tsx`)
-- Medication overview cards with status indicators
-- Quick access to analytics and other features
-- Integration with the medication store for real-time updates
-
-## 📊 Data Models
-
-### Medication
-```typescript
-type Medication = {
-  id: string;
-  name: string;
-  category: 'vitamin' | 'mineral' | 'herb' | 'amino' | 'probiotic' | 'other';
-  type: 'tablet' | 'capsule' | 'powder' | 'syrup';
-  dosage: string;
-  count: number;
-  frequency: 'Daily' | 'Weekly' | 'As Needed' | 'Custom';
-  times: string[];
-  isPrescription: boolean;
-  dosagePerIntake: number;
-  startDate: string;
-  endDate: string;
-  durationDays: number;
-  intakeFrequency?: number;
-};
+2. Install dependencies:
+```bash
+npm install
 ```
 
-### Intake Record
-```typescript
-type IntakeRecord = {
-  id: string;
-  medicationId: string;
-  medicationName: string;
-  scheduledTime: string;
-  actualTime?: string;
-  status: 'taken' | 'missed' | 'pending';
-  date: string;
-  dosage: number;
-  unit: string;
-};
+3. Create environment file:
+```bash
+cp .env.example .env
+# Configure your environment variables
 ```
 
-## 🎯 Usage
+4. Start the development server:
+```bash
+npx expo start
+```
 
-### Adding Medications
-1. Navigate to the home screen
-2. Tap the "Add Medication" card
-3. Fill in medication details (name, type, dosage, schedule)
-4. Set intake times and duration
-5. Save to automatically generate tracking records
+5. Run on your preferred platform:
+   - Press `i` for iOS Simulator
+   - Press `a` for Android Emulator
+   - Scan QR code with Expo Go app on your device
 
-### Viewing Analytics
-1. Go to "Progress & Analysis" from the home screen
-2. View weekly adherence charts and statistics
-3. Mark pending medications as taken
-4. Monitor individual medication progress
+## 📊 Analytics Features
 
-### Theme Switching
-1. Go to Settings
-2. Select from Light, Dark, or Night themes
-3. Changes apply immediately across the app
+The app includes comprehensive analytics capabilities:
+
+- **Adherence Tracking**: Real-time calculation of medication adherence rates
+- **Weekly Patterns**: Identification of adherence patterns by day of the week
+- **Historical Trends**: 90-day trend analysis with visual charts
+- **Individual Performance**: Per-medication adherence statistics
+- **Smart Insights**: Automatic detection of adherence improvements or declines
+
+## 🗃 Data Structure
+
+### Medications
+- Comprehensive medication information (name, dosage, frequency, schedule)
+- Support for various medication types (tablets, capsules, liquids)
+- Prescription and non-prescription categorization
+- Flexible scheduling with multiple daily doses
+
+### Intake Records
+- Detailed tracking of each medication dose
+- Scheduled vs actual intake times
+- Status tracking (taken, missed, pending)
+- Historical data for analytics
+
+## 🔧 Configuration
+
+### Environment Variables
+Create a `.env` file in the root directory:
+```
+# Add your environment-specific variables here
+API_URL=your_api_url
+```
+
+### Customization
+- **Themes**: Modify `src/core/theme/theme.ts`
+- **Colors**: Update `constants/Colors.ts`
+- **Languages**: Add translations in `src/core/i18n/`
 
 ## 🚧 Development
 
-### Running Tests
-```bash
-npm test
+### Project Structure
+```
+src/
+├── core/           # Core functionality (store, theme, i18n)
+├── presentation/   # UI components and screens
+components/         # Reusable UI components
+app/               # Expo Router screens
 ```
 
-### Building for Production
-```bash
-npx expo build
-```
+### State Management
+The app uses Zustand for state management with persistent storage:
+- `medicationStore`: Manages medications and intake records
+- `themeStore`: Handles theme preferences
+- `languageStore`: Manages language selection
 
-### Code Quality
-- ESLint configuration included
-- TypeScript for type safety
-- Consistent code formatting
+## 📈 Analytics Implementation
 
-## �� Contributing
+The analytics system processes intake records to provide:
+- Daily, weekly, and monthly adherence rates
+- Trend analysis with configurable time periods
+- Performance comparisons between medications
+- Visual charts using Victory Native
+
+## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'feat: add amazing feature'`
+3. Commit your changes: `git commit -m 'Add amazing feature'`
 4. Push to the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📞 Support
-
-For support, email [your-email] or create an issue in the repository.
-
----
-
-**Built with ❤️ using Expo and React Native**

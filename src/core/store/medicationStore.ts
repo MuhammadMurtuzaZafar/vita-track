@@ -32,6 +32,199 @@ export type IntakeRecord = {
   unit: string;
 };
 
+// Mock data generator functions
+const generateMockMedications = (): Medication[] => {
+  const today = new Date();
+  const threeMonthsAgo = new Date(today);
+  threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  
+  const oneMonthFromNow = new Date(today);
+  oneMonthFromNow.setMonth(oneMonthFromNow.getMonth() + 1);
+  
+  return [
+    {
+      id: 'med-1',
+      name: 'Vitamin D3',
+      category: 'vitamin',
+      type: 'tablet',
+      dosage: '1000 IU',
+      count: 90,
+      frequency: 'Daily',
+      times: ['08:00'],
+      isPrescription: false,
+      dosagePerIntake: 1,
+      startDate: threeMonthsAgo.toISOString().split('T')[0],
+      endDate: oneMonthFromNow.toISOString().split('T')[0],
+      durationDays: 120
+    },
+    {
+      id: 'med-2',
+      name: 'Omega-3',
+      category: 'vitamin',
+      type: 'capsule',
+      dosage: '1000mg',
+      count: 180,
+      frequency: 'Daily',
+      times: ['08:00', '20:00'],
+      isPrescription: false,
+      dosagePerIntake: 1,
+      startDate: threeMonthsAgo.toISOString().split('T')[0],
+      endDate: oneMonthFromNow.toISOString().split('T')[0],
+      durationDays: 120
+    },
+    {
+      id: 'med-3',
+      name: 'Ibufen',
+      category: 'other',
+      type: 'tablet',
+      dosage: '400mg',
+      count: 60,
+      frequency: 'Daily',
+      times: ['08:00', '20:00'],
+      isPrescription: true,
+      dosagePerIntake: 1,
+      startDate: threeMonthsAgo.toISOString().split('T')[0],
+      endDate: oneMonthFromNow.toISOString().split('T')[0],
+      durationDays: 120
+    },
+    {
+      id: 'med-4',
+      name: 'Magnesium',
+      category: 'mineral',
+      type: 'tablet',
+      dosage: '200mg',
+      count: 90,
+      frequency: 'Daily',
+      times: ['21:00'],
+      isPrescription: false,
+      dosagePerIntake: 1,
+      startDate: threeMonthsAgo.toISOString().split('T')[0],
+      endDate: oneMonthFromNow.toISOString().split('T')[0],
+      durationDays: 120
+    },
+    {
+      id: 'med-5',
+      name: 'Probiotic Complex',
+      category: 'probiotic',
+      type: 'capsule',
+      dosage: '50B CFU',
+      count: 60,
+      frequency: 'Daily',
+      times: ['08:00'],
+      isPrescription: false,
+      dosagePerIntake: 1,
+      startDate: threeMonthsAgo.toISOString().split('T')[0],
+      endDate: oneMonthFromNow.toISOString().split('T')[0],
+      durationDays: 120
+    }
+  ];
+};
+
+const generateMockIntakeRecords = (medications: Medication[]): IntakeRecord[] => {
+  const records: IntakeRecord[] = [];
+  const today = new Date();
+  
+  // Generate records for the past 90 days
+  for (let i = 90; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    const dateStr = date.toISOString().split('T')[0];
+    
+    medications.forEach(med => {
+      const medStartDate = new Date(med.startDate);
+      const medEndDate = new Date(med.endDate);
+      
+      // Only generate records if the medication was active on this date
+      if (date >= medStartDate && date <= medEndDate) {
+        med.times.forEach(time => {
+          const recordId = `${med.id}-${dateStr}-${time}`;
+          
+          // Create different adherence patterns for different medications
+          let adherenceRate = 0.8; // Default 80% adherence
+          
+          // Vitamin D3 - very good adherence (95%)
+          if (med.id === 'med-1') adherenceRate = 0.95;
+          
+          // Omega-3 - good adherence but declining over time (90% -> 70%)
+          if (med.id === 'med-2') {
+            const daysSinceStart = Math.floor((date.getTime() - medStartDate.getTime()) / (1000 * 60 * 60 * 24));
+            adherenceRate = 0.9 - (daysSinceStart / 90) * 0.2;
+          }
+          
+          // Ibufen (prescription) - variable adherence with recent improvement
+          if (med.id === 'med-3') {
+            if (i < 14) adherenceRate = 0.85; // Recent improvement
+            else if (i < 30) adherenceRate = 0.6; // Was doing poorly
+            else adherenceRate = 0.75; // Earlier period
+          }
+          
+          // Magnesium - consistent but lower adherence (75%)
+          if (med.id === 'med-4') adherenceRate = 0.75;
+          
+          // Probiotic - excellent adherence (98%)
+          if (med.id === 'med-5') adherenceRate = 0.98;
+          
+          // Add some weekly patterns (worse on weekends for some medications)
+          const dayOfWeek = date.getDay();
+          if ((dayOfWeek === 0 || dayOfWeek === 6) && med.id !== 'med-5') {
+            adherenceRate *= 0.8; // 20% worse on weekends
+          }
+          
+          // Special handling for today's data - make some pending
+          let status: 'taken' | 'missed' | 'pending';
+          if (i === 0) { // Today
+            if (time === '08:00') {
+              status = Math.random() < 0.3 ? 'pending' : 'taken';
+            } else if (time === '20:00' || time === '21:00') {
+              status = 'pending';
+            } else {
+              status = Math.random() < adherenceRate ? 'taken' : 'missed';
+            }
+          } else {
+            // Historical data
+            status = Math.random() < adherenceRate ? 'taken' : 'missed';
+          }
+          
+          // Add some realistic time variations for taken medications
+          let actualTime: string | undefined;
+          if (status === 'taken') {
+            const scheduledHour = parseInt(time.split(':')[0]);
+            const scheduledMinute = parseInt(time.split(':')[1]);
+            
+            // Add random variation (-30 to +60 minutes)
+            const variation = Math.floor(Math.random() * 90) - 30;
+            const actualDate = new Date(date);
+            actualDate.setHours(scheduledHour, scheduledMinute + variation);
+            actualTime = actualDate.toLocaleTimeString('en-US', { 
+              hour12: false, 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            });
+          }
+          
+          const record: IntakeRecord = {
+            id: recordId,
+            medicationId: med.id,
+            medicationName: med.name,
+            scheduledTime: time,
+            actualTime,
+            status,
+            date: dateStr,
+            dosage: med.dosagePerIntake,
+            unit: med.type === 'tablet' ? 'tablet' : 
+                  med.type === 'capsule' ? 'capsule' : 
+                  med.dosage.includes('mL') ? 'mL' : 'unit'
+          };
+          
+          records.push(record);
+        });
+      }
+    });
+  }
+  
+  return records;
+};
+
 interface MedicationStore {
   medications: Medication[];
   intakeRecords: IntakeRecord[];
@@ -47,6 +240,10 @@ interface MedicationStore {
   loadIntakeRecords: () => Promise<void>;
   markIntakeTaken: (recordId: string) => Promise<void>;
   generateDailyIntakeRecords: () => Promise<void>;
+  
+  // Mock data functions
+  initializeMockData: () => Promise<void>;
+  clearAllData: () => Promise<void>;
 }
 
 export const useMedicationStore = create<MedicationStore>((set, get) => ({
@@ -61,7 +258,8 @@ export const useMedicationStore = create<MedicationStore>((set, get) => ({
         const medications = JSON.parse(stored);
         set({ medications, isLoading: false });
       } else {
-        set({ isLoading: false });
+        // If no data exists, initialize with mock data
+        await get().initializeMockData();
       }
     } catch (error) {
       console.error('Error loading medications:', error);
@@ -188,6 +386,39 @@ export const useMedicationStore = create<MedicationStore>((set, get) => ({
       set({ intakeRecords });
     } catch (error) {
       console.error('Error generating daily intake records:', error);
+    }
+  },
+
+  initializeMockData: async () => {
+    try {
+      set({ isLoading: true });
+      
+      const mockMedications = generateMockMedications();
+      const mockIntakeRecords = generateMockIntakeRecords(mockMedications);
+      
+      await AsyncStorage.setItem('vita_track_medications', JSON.stringify(mockMedications));
+      await AsyncStorage.setItem('vita_track_intake_records', JSON.stringify(mockIntakeRecords));
+      
+      set({ 
+        medications: mockMedications, 
+        intakeRecords: mockIntakeRecords, 
+        isLoading: false 
+      });
+      
+      console.log(`Initialized with ${mockMedications.length} medications and ${mockIntakeRecords.length} intake records`);
+    } catch (error) {
+      console.error('Error initializing mock data:', error);
+      set({ isLoading: false });
+    }
+  },
+
+  clearAllData: async () => {
+    try {
+      await AsyncStorage.removeItem('vita_track_medications');
+      await AsyncStorage.removeItem('vita_track_intake_records');
+      set({ medications: [], intakeRecords: [] });
+    } catch (error) {
+      console.error('Error clearing data:', error);
     }
   }
 }));
