@@ -1,14 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, FlatList, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useMedicationStore, type Medication } from '../../core/store/medicationStore';
 import { useThemeStore } from '../../core/store/themeStore';
 import AddMedicationModal from '../components/forms/AddMedicationModal';
-import { useTranslation } from 'react-i18next';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Types
-type Medication = {
+type MedicationType = {
   id: string;
   name: string;
   category: 'vitamin' | 'mineral' | 'herb' | 'amino' | 'probiotic' | 'other';
@@ -31,12 +31,22 @@ export const HomeScreen: React.FC = () => {
   const router = useRouter();
   useTranslation(); // Keep for potential future use
   const themeMode = useThemeStore((state) => state.themeMode);
+  
+  // Medication store
+  const { 
+    medications, 
+    isLoading, 
+    loadMedications, 
+    addMedication, 
+    generateDailyIntakeRecords 
+  } = useMedicationStore();
 
   // Modal state
   const [isModalVisible, setIsModalVisible] = useState(false);
   
-  // Initialize medication state
+  // Initialize medication state for the modal
   const [medication, setMedication] = useState<Medication>({
+    id: '',
     name: '',
     category: 'vitamin',
     type: 'tablet',
@@ -50,62 +60,19 @@ export const HomeScreen: React.FC = () => {
     endDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
     durationDays: 1,
     intakeFrequency: 2, // Default intake frequency (times per day)
-    id: '' // Empty ID for initial state, will be set when adding
   });
-  
-  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
-  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
-  const [showDateRange, setShowDateRange] = useState(false);
-  
-  // Categories and types for the form
-  const categories = [
-    { label: 'Vitamin', value: 'vitamin' },
-    { label: 'Mineral', value: 'mineral' },
-    { label: 'Herb', value: 'herb' },
-    { label: 'Amino Acid', value: 'amino' },
-    { label: 'Probiotic', value: 'probiotic' },
-    { label: 'Other', value: 'other' },
-  ] as const;
 
-  const types = [
-    { label: 'Tablet', value: 'tablet' },
-    { label: 'Capsule', value: 'capsule' },
-    { label: 'Powder', value: 'powder' },
-    { label: 'Syrup', value: 'syrup' },
-  ] as const;
-  
-  // Medications list
-  const [medications, setMedications] = useState<Medication[]>([]);
-  
-  // Sample medication suggestions
-  const medicationSuggestions = [
-    'Paracetamol',
-    'Ibuprofen',
-    'Vitamin C',
-    'Vitamin D',
-    'Omega-3',
-    'Magnesium',
-    'Zinc',
-    'Iron',
-  ].filter(item => 
-    item.toLowerCase().includes(medication.name.toLowerCase())
-  );
-  
-  // Frequency options
-  type FrequencyType = 'Daily' | 'Weekly' | 'As Needed' | 'Custom';
-  
-  const frequencyOptions = [
-    { value: 'Daily' as const, label: 'Daily' },
-    { value: 'Weekly' as const, label: 'Weekly' },
-    { value: 'As Needed' as const, label: 'As Needed' },
-    { value: 'Custom' as const, label: 'Custom' },
-  ] as const;
+  // Load medications on component mount
+  useEffect(() => {
+    loadMedications();
+  }, [loadMedications]);
 
-  // Time options (every 2 hours)
-  const timeOptions = Array.from({ length: 12 }, (_, i) => {
-    const hour = 6 + i * 2;
-    return `${hour < 10 ? '0' : ''}${hour}:00`;
-  });
+  // Generate daily intake records when medications change
+  useEffect(() => {
+    if (medications.length > 0) {
+      generateDailyIntakeRecords();
+    }
+  }, [medications, generateDailyIntakeRecords]);
 
   // Background color based on theme
   let bgColor = '';
@@ -137,90 +104,40 @@ export const HomeScreen: React.FC = () => {
     cardBgColor = 'bg-iconBackground';
   }
 
-  // Calculate total dosage required
-  const calculateTotalDosage = () => {
-    if (!medication.startDate || !medication.endDate) return 0;
-    
-    const start = new Date(medication.startDate);
-    const end = new Date(medication.endDate);
-    const days = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-    
-    // Calculate based on medication type
-    if (medication.type === 'tablet' || medication.type === 'capsule') {
-      return days * medication.times.length * medication.dosagePerIntake;
-    } else if (medication.type === 'syrup' || medication.type === 'powder') {
-      return days * (medication.intakeFrequency || 0) * medication.dosagePerIntake;
-    }
-    
-    return 0;
-  };
-
-  // Handle date range change
-  const handleDateRangeChange = (start: string, end: string) => {
-    const startDate = new Date(start);
-    const endDate = new Date(end);
-    const days = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-    
-    setMedication(prev => ({
-      ...prev,
-      startDate: start,
-      endDate: end,
-      durationDays: days,
-      count: days * prev.times.length * prev.dosagePerIntake
-    }));
-  };
-
   // Handle adding a new medication
-  const handleAddMedication = (newMedication: Medication) => {
-    // Validation is now handled in the AddMedicationModal component
-    
-    // Add the medication to the list
-    setMedications([...medications, newMedication]);
-    
-    // Reset modal visibility
-    setIsModalVisible(false);
-    
-    // Reset the medication state
-    setMedication({
-      id: '', 
-      name: '',
-      category: 'vitamin',
-      type: 'tablet',
-      dosage: '',
-      count: 0,
-      frequency: 'Daily',
-      times: [],
-      isPrescription: false,
-      dosagePerIntake: 1,
-      startDate: new Date().toISOString().split('T')[0],
-      endDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
-      durationDays: 1,
-      intakeFrequency: 2
-    });
-    setIsModalVisible(false);
-  };
-  
-  // Toggle time selection
-  const toggleTime = (time: string) => {
-    setMedication(prev => {
-      const times = prev.times.includes(time)
-        ? prev.times.filter(t => t !== time)
-        : [...prev.times, time].sort((a, b) => a.localeCompare(b));
-      
-      // Update count based on medication type
-      let newCount = 0;
-      if (prev.type === 'tablet' || prev.type === 'capsule') {
-        newCount = prev.dosagePerIntake * times.length * (prev.durationDays || 1);
-      } else if (prev.type === 'syrup' || prev.type === 'powder') {
-        newCount = prev.dosagePerIntake * (prev.intakeFrequency || 0) * (prev.durationDays || 1);
-      }
-      
-      return {
-        ...prev,
-        times,
-        count: newCount
+  const handleAddMedication = async (newMedication: Medication) => {
+    try {
+      // Generate unique ID if not provided
+      const medicationWithId = {
+        ...newMedication,
+        id: newMedication.id || Date.now().toString()
       };
-    });
+      
+      await addMedication(medicationWithId);
+      
+      // Reset modal visibility
+      setIsModalVisible(false);
+      
+      // Reset the medication state
+      setMedication({
+        id: '', 
+        name: '',
+        category: 'vitamin',
+        type: 'tablet',
+        dosage: '',
+        count: 0,
+        frequency: 'Daily',
+        times: [],
+        isPrescription: false,
+        dosagePerIntake: 1,
+        startDate: new Date().toISOString().split('T')[0],
+        endDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
+        durationDays: 1,
+        intakeFrequency: 2
+      });
+    } catch (error) {
+      Alert.alert('Error', 'Failed to add medication. Please try again.');
+    }
   };
   
   // Calculate remaining days
@@ -483,7 +400,7 @@ export const HomeScreen: React.FC = () => {
             <TouchableOpacity 
               className={`w-full py-5 rounded-2xl ${cardBgColor} flex-row items-center px-6 mt-2`}
               activeOpacity={0.9}
-              onPress={() => {}}
+              onPress={() => router.push('/progress')}
             >
               <View className="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-full items-center justify-center mr-4">
                 <Ionicons 
