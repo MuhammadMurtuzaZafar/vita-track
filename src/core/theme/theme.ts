@@ -90,8 +90,8 @@ export const lightTheme: Theme = {
 
 // Dark theme
 export const darkTheme: Theme = {
-  background: colors.gray[900],
-  card: colors.gray[800],
+  background: '#1f271f',
+  card: '#363d35',
   text: '#FFFFFF',
   border: colors.gray[700],
   notification: colors.error[500],

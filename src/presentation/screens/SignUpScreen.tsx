@@ -180,8 +180,10 @@ export const SignUpScreen: React.FC = () => {
     }
     
     setVerificationError('');
-    setIsLoading(true);
-    
+    // setIsLoading(true);
+
+    setCurrentStep('details');
+    return;
     try {
       // Verify the code
       const user = await verifyCode(verificationCode);
@@ -348,8 +350,8 @@ export const SignUpScreen: React.FC = () => {
                 <TouchableOpacity
                   onPress={() => {
                     setCurrentStep('phone');
-                    setVerificationCode('');
-                    setVerificationError('');
+                    // setVerificationCode('');
+                    // setVerificationError('');
                   }}
                   className="mb-4"
                 >

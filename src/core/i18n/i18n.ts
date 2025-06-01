@@ -32,12 +32,12 @@ const enTranslations = {
     profileUpdateComingSoon: 'Profile update feature coming soon',
   },
   auth: {
-    enterPhoneNumber: 'Enter your phone number',
-    enterDetails: 'Enter your details',
+    enterPhoneNumber: 'PhoneNumber',
+    enterDetails: 'Details',
     createAccount: 'Create Account',
     verify: 'Verify',
     verificationCodeSent: 'Verification code sent to',
-    verificationCode: 'Verification Code',
+    verificationCode: 'Verification',
   },
   errors: {
     invalidPhone: 'Please enter a valid phone number',
@@ -77,12 +77,12 @@ const deTranslations = {
     profileUpdateComingSoon: 'Profilaktualisierung in Kürze verfügbar',
   },
   auth: {
-    enterPhoneNumber: 'Geben Sie Ihre Telefonnummer ein',
-    enterDetails: 'Geben Sie Ihre Daten ein',
+    enterPhoneNumber: 'Telefonnummer',
+    enterDetails: 'Details eingeben',
     createAccount: 'Konto erstellen',
     verify: 'Verifizieren',
-    verificationCodeSent: 'Verifizierungscode an',
-    verificationCode: 'Verifizierungscode',
+    verificationCodeSent: 'Bestätigungscode gesendet an',
+    verificationCode: 'Bestätigungscode',
   },
   errors: {
     invalidPhone: 'Bitte geben Sie eine gültige Telefonnummer ein',

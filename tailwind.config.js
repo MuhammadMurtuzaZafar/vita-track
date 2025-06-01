@@ -54,9 +54,10 @@ module.exports = {
           text: '#111827',
           border: '#e5e7eb',
           input: '#f3f4f6',
+          iconBackground:"#363d36"
         },
         dark: {
-          background: '#1f2937',
+          background: '#1f271f',
           card: '#111827',
           text: '#FFFFFF',
           border: '#374151',
@@ -70,6 +71,8 @@ module.exports = {
           input: '#2C2C2C',
         },
         accent: '#40a9ff',
+        iconBackground:"#373e36"
+
       },
     },
   },

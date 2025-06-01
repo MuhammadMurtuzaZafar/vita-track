@@ -154,13 +154,13 @@ export const OnboardingScreen: React.FC = () => {
                 icon="🌙"
                 onSelect={handleThemeSelect}
               />
-              <ThemeOption
+              {/* <ThemeOption
                 theme="night"
                 selectedTheme={selectedTheme}
                 label={t('common.night')}
                 icon="🌃"
                 onSelect={handleThemeSelect}
-              />
+              /> */}
             </>
           )}
         </Animated.View>

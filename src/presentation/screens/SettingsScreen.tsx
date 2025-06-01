@@ -8,6 +8,7 @@ import { Button } from '../components/common/Button';
 import { useAuth } from '../../core/context/AuthContext';
 import { useRouter } from 'expo-router';
 import { Ionicons, MaterialIcons, FontAwesome } from '@expo/vector-icons';
+import Icon from 'react-native-vector-icons/Ionicons';
 
 export const SettingsScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -102,12 +103,29 @@ export const SettingsScreen: React.FC = () => {
     return themeMode === 'light' ? '#333' : '#ccc';
   };
   
+  // Card background color based on theme
+  let cardBgColor = '';
+  if (themeMode === 'light') {
+    cardBgColor = 'bg-white';
+  } else if (themeMode === 'dark') {
+    cardBgColor = 'bg-[#363d35]';
+  } else {
+    cardBgColor = 'bg-iconBackground';
+  }
   return (
     <ScrollView className={`flex-1 ${bgColor}`}>
-      <View className="flex-1 p-6">
-        <Text className={`text-2xl font-bold mb-8 ${textColor}`}>
+
+      
+      <View className="flex-1 p-6 ">
+        <View className='flex-row items-center mb-8'>
+        <TouchableOpacity className={`w-10 h-10 rounded-full ${cardBgColor} items-center justify-center`} onPress={() => router.back()}>
+                  <Icon name="arrow-back" size={20} color={themeMode === 'light' ? '#111827' : '#FFFFFF'} />
+        </TouchableOpacity>
+        <Text className={`text-2xl font-bold  ${textColor} ml-4`}>
           {t('common.settings')}
         </Text>
+        </View>
+      
         
         {/* Profile Section */}
         <View className="items-center mb-8">
