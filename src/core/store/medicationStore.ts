@@ -267,6 +267,24 @@ export const useMedicationStore = create<MedicationStore>((set, get) => ({
     }
   },
 
+  loadIntakeRecords: async () => {
+    try {
+      const stored = await AsyncStorage.getItem('vita_track_intake_records');
+      if (stored) {
+        const intakeRecords = JSON.parse(stored);
+        set({ intakeRecords });
+      } else {
+        // If no records exist but we have medications, generate records
+        const { medications } = get();
+        if (medications.length > 0) {
+          await get().generateDailyIntakeRecords();
+        }
+      }
+    } catch (error) {
+      console.error('Error loading intake records:', error);
+    }
+  },
+
   addMedication: async (medication: Medication) => {
     try {
       const { medications } = get();
@@ -308,18 +326,6 @@ export const useMedicationStore = create<MedicationStore>((set, get) => ({
       set({ medications: newMedications });
     } catch (error) {
       console.error('Error updating medication:', error);
-    }
-  },
-
-  loadIntakeRecords: async () => {
-    try {
-      const stored = await AsyncStorage.getItem('vita_track_intake_records');
-      if (stored) {
-        const intakeRecords = JSON.parse(stored);
-        set({ intakeRecords });
-      }
-    } catch (error) {
-      console.error('Error loading intake records:', error);
     }
   },
 
@@ -393,21 +399,26 @@ export const useMedicationStore = create<MedicationStore>((set, get) => ({
     try {
       set({ isLoading: true });
       
-      const mockMedications = generateMockMedications();
-      const mockIntakeRecords = generateMockIntakeRecords(mockMedications);
+      console.log('Loading mock data from JSON file...');
       
-      await AsyncStorage.setItem('vita_track_medications', JSON.stringify(mockMedications));
-      await AsyncStorage.setItem('vita_track_intake_records', JSON.stringify(mockIntakeRecords));
+      // Import mock data from JSON file
+      const mockData = require('../data/mockData.json');
+      const { medications, intakeRecords } = mockData;
       
+      // Save to AsyncStorage
+      await AsyncStorage.setItem('vita_track_medications', JSON.stringify(medications));
+      await AsyncStorage.setItem('vita_track_intake_records', JSON.stringify(intakeRecords));
+      
+      // Update state
       set({ 
-        medications: mockMedications, 
-        intakeRecords: mockIntakeRecords, 
+        medications, 
+        intakeRecords, 
         isLoading: false 
       });
       
-      console.log(`Initialized with ${mockMedications.length} medications and ${mockIntakeRecords.length} intake records`);
+      console.log(`Mock data loaded from JSON file with ${medications.length} medications and ${intakeRecords.length} intake records`);
     } catch (error) {
-      console.error('Error initializing mock data:', error);
+      console.error('Error loading mock data from JSON file:', error);
       set({ isLoading: false });
     }
   },
@@ -416,7 +427,7 @@ export const useMedicationStore = create<MedicationStore>((set, get) => ({
     try {
       await AsyncStorage.removeItem('vita_track_medications');
       await AsyncStorage.removeItem('vita_track_intake_records');
-      set({ medications: [], intakeRecords: [] });
+      set({ medications: [], intakeRecords: [], isLoading: false });
     } catch (error) {
       console.error('Error clearing data:', error);
     }

@@ -1,0 +1,229 @@
+{
+  "medications": [
+    {
+      "id": "med-1",
+      "name": "Vitamin D3",
+      "category": "vitamin",
+      "type": "tablet",
+      "dosage": "1000 IU",
+      "count": 90,
+      "frequency": "Daily",
+      "times": ["08:00"],
+      "isPrescription": false,
+      "dosagePerIntake": 1,
+      "startDate": "2025-03-02",
+      "endDate": "2025-07-02",
+      "durationDays": 120
+    },
+    {
+      "id": "med-2",
+      "name": "Omega-3",
+      "category": "vitamin",
+      "type": "capsule",
+      "dosage": "1000mg",
+      "count": 180,
+      "frequency": "Daily",
+      "times": ["08:00", "20:00"],
+      "isPrescription": false,
+      "dosagePerIntake": 1,
+      "startDate": "2025-03-02",
+      "endDate": "2025-07-02",
+      "durationDays": 120
+    },
+    {
+      "id": "med-3",
+      "name": "Ibufen",
+      "category": "other",
+      "type": "tablet",
+      "dosage": "400mg",
+      "count": 60,
+      "frequency": "Daily",
+      "times": ["08:00", "20:00"],
+      "isPrescription": true,
+      "dosagePerIntake": 1,
+      "startDate": "2025-03-02",
+      "endDate": "2025-07-02",
+      "durationDays": 120
+    },
+    {
+      "id": "med-4",
+      "name": "Magnesium",
+      "category": "mineral",
+      "type": "tablet",
+      "dosage": "200mg",
+      "count": 90,
+      "frequency": "Daily",
+      "times": ["21:00"],
+      "isPrescription": false,
+      "dosagePerIntake": 1,
+      "startDate": "2025-03-02",
+      "endDate": "2025-07-02",
+      "durationDays": 120
+    },
+    {
+      "id": "med-5",
+      "name": "Probiotic Complex",
+      "category": "probiotic",
+      "type": "capsule",
+      "dosage": "50B CFU",
+      "count": 60,
+      "frequency": "Daily",
+      "times": ["08:00"],
+      "isPrescription": false,
+      "dosagePerIntake": 1,
+      "startDate": "2025-03-02",
+      "endDate": "2025-07-02",
+      "durationDays": 120
+    }
+  ],
+  "intakeRecords": [
+    {
+      "id": "rec-1-today-08-00",
+      "medicationId": "med-1",
+      "medicationName": "Vitamin D3",
+      "scheduledTime": "08:00",
+      "actualTime": "08:15",
+      "status": "taken",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-2-today-08-00",
+      "medicationId": "med-2",
+      "medicationName": "Omega-3",
+      "scheduledTime": "08:00",
+      "actualTime": "08:10",
+      "status": "taken",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "capsule"
+    },
+    {
+      "id": "rec-2-today-20-00",
+      "medicationId": "med-2",
+      "medicationName": "Omega-3",
+      "scheduledTime": "20:00",
+      "status": "pending",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "capsule"
+    },
+    {
+      "id": "rec-3-today-08-00",
+      "medicationId": "med-3",
+      "medicationName": "Ibufen",
+      "scheduledTime": "08:00",
+      "status": "missed",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-3-today-20-00",
+      "medicationId": "med-3",
+      "medicationName": "Ibufen",
+      "scheduledTime": "20:00",
+      "status": "pending",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-4-today-21-00",
+      "medicationId": "med-4",
+      "medicationName": "Magnesium",
+      "scheduledTime": "21:00",
+      "status": "pending",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-5-today-08-00",
+      "medicationId": "med-5",
+      "medicationName": "Probiotic Complex",
+      "scheduledTime": "08:00",
+      "actualTime": "08:05",
+      "status": "taken",
+      "date": "2025-06-02",
+      "dosage": 1,
+      "unit": "capsule"
+    },
+    {
+      "id": "rec-1-yesterday-08-00",
+      "medicationId": "med-1",
+      "medicationName": "Vitamin D3",
+      "scheduledTime": "08:00",
+      "actualTime": "08:25",
+      "status": "taken",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-2-yesterday-08-00",
+      "medicationId": "med-2",
+      "medicationName": "Omega-3",
+      "scheduledTime": "08:00",
+      "actualTime": "08:15",
+      "status": "taken",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "capsule"
+    },
+    {
+      "id": "rec-2-yesterday-20-00",
+      "medicationId": "med-2",
+      "medicationName": "Omega-3",
+      "scheduledTime": "20:00",
+      "actualTime": "20:45",
+      "status": "taken",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "capsule"
+    },
+    {
+      "id": "rec-3-yesterday-08-00",
+      "medicationId": "med-3",
+      "medicationName": "Ibufen",
+      "scheduledTime": "08:00",
+      "actualTime": "08:10",
+      "status": "taken",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-3-yesterday-20-00",
+      "medicationId": "med-3",
+      "medicationName": "Ibufen",
+      "scheduledTime": "20:00",
+      "status": "missed",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-4-yesterday-21-00",
+      "medicationId": "med-4",
+      "medicationName": "Magnesium",
+      "scheduledTime": "21:00",
+      "status": "missed",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "tablet"
+    },
+    {
+      "id": "rec-5-yesterday-08-00",
+      "medicationId": "med-5",
+      "medicationName": "Probiotic Complex",
+      "scheduledTime": "08:00",
+      "actualTime": "08:03",
+      "status": "taken",
+      "date": "2025-06-01",
+      "dosage": 1,
+      "unit": "capsule"
+    }
+  ]
+}

@@ -4,6 +4,11 @@ A comprehensive React Native application built with Expo for tracking supplement
 
 ## 🚀 Recent Updates
 
+### JSON-based Mock Data Implementation
+- **External Mock Data File**: Moved mock data to a dedicated JSON file for easier maintenance
+- **Simplified Testing**: Easier modification of test data without code changes
+- **Improved Separation of Concerns**: Better code organization with data separate from logic
+
 ### Analytics & Progress Tracking Features
 - **Advanced Analytics Dashboard**: Complete progress analysis with adherence tracking, weekly patterns, and historical trends
 - **Interactive Charts**: Visual representations of medication adherence using Victory Native charts
@@ -24,7 +29,7 @@ A comprehensive React Native application built with Expo for tracking supplement
 - **Multi-language Support**: Internationalization ready with i18n
 - **Theme Support**: Light and dark theme options
 - **Secure Storage**: Local data persistence with AsyncStorage
-- **Mock Data**: Pre-populated realistic data for testing and demonstration
+- **JSON Mock Data**: Pre-populated realistic data in JSON format for easier testing and demonstration
 
 ## 🛠 Tech Stack
 
@@ -82,6 +87,14 @@ npx expo start
    - Press `a` for Android Emulator
    - Scan QR code with Expo Go app on your device
 
+## 📊 Mock Data & Analytics Features
+
+### JSON Mock Data
+- **Centralized Data File**: All mock data stored in `src/core/data/mockData.json`
+- **Easy Customization**: Simply edit the JSON file to modify test data
+- **Development Ready**: Mock data automatically loaded when no real data exists
+- **Realistic Test Data**: Includes medications with varying adherence patterns for testing
+
 ## 📊 Analytics Features
 
 The app includes comprehensive analytics capabilities:
@@ -126,6 +139,8 @@ API_URL=your_api_url
 ```
 src/
 ├── core/           # Core functionality (store, theme, i18n)
+│   ├── data/       # JSON mock data files
+│   └── store/      # State management with Zustand
 ├── presentation/   # UI components and screens
 components/         # Reusable UI components
 app/               # Expo Router screens
