@@ -372,7 +372,7 @@ export const HomeScreen: React.FC = () => {
             <TouchableOpacity 
               className={`w-full py-5 rounded-2xl ${cardBgColor} flex-row items-center px-6 mt-2`}
               activeOpacity={0.9}
-              onPress={() => {}}
+              onPress={() => router.push('/shopify-products')}
             >
               <View className="w-14 h-14 bg-green-100 dark:bg-green-900/30 rounded-full items-center justify-center mr-4">
                 <Ionicons 

@@ -31,8 +31,21 @@ export const ProgressAnalysisScreen: React.FC = () => {
 
   // Load data on component mount
   useEffect(() => {
-    loadMedications();
-    loadIntakeRecords();
+    const loadData = async () => {
+      await loadMedications();
+      await loadIntakeRecords();
+      
+      // Check if we need to initialize mock data
+      if (medications.length === 0) {
+        console.log("No medications found, initializing mock data...");
+        await useMedicationStore.getState().initializeMockData();
+        // Reload data after mock initialization
+        await loadMedications();
+        await loadIntakeRecords();
+      }
+    };
+    
+    loadData();
   }, []);
 
   // Current date for calculations

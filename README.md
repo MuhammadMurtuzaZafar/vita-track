@@ -4,6 +4,13 @@ A comprehensive React Native application built with Expo for tracking supplement
 
 ## 🚀 Recent Updates
 
+### Shopify Integration
+- **Supplements Store**: Browse and purchase supplements directly from Shopify
+- **External Product Catalog**: Integration with Shopify Storefront API
+- **Seamless Shopping**: Direct links to product pages for purchase
+- **Responsive UI**: Optimized product cards with proper image display
+- **Theme Support**: Consistent dark/light mode styling
+
 ### JSON-based Mock Data Implementation
 - **External Mock Data File**: Moved mock data to a dedicated JSON file for easier maintenance
 - **Simplified Testing**: Easier modification of test data without code changes
@@ -30,6 +37,7 @@ A comprehensive React Native application built with Expo for tracking supplement
 - **Theme Support**: Light and dark theme options
 - **Secure Storage**: Local data persistence with AsyncStorage
 - **JSON Mock Data**: Pre-populated realistic data in JSON format for easier testing and demonstration
+- **Shopify Integration**: Browse and purchase supplements from the Shopify store
 
 ## 🛠 Tech Stack
 
@@ -139,8 +147,10 @@ API_URL=your_api_url
 ```
 src/
 ├── core/           # Core functionality (store, theme, i18n)
+│   ├── api/        # API integrations (Shopify, etc.)
 │   ├── data/       # JSON mock data files
-│   └── store/      # State management with Zustand
+│   ├── store/      # State management with Zustand
+│   └── utils/      # Utility functions
 ├── presentation/   # UI components and screens
 components/         # Reusable UI components
 app/               # Expo Router screens
