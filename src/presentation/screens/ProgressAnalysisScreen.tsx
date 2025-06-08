@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -283,24 +283,23 @@ export const ProgressAnalysisScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['right', 'left']}>
+      <Stack.Screen
+        options={{
+          title: 'Progress Analysis',
+          headerStyle: {
+            backgroundColor: themeMode === 'dark' ? '#363d35' : '#F3F4F6',
+          },
+          headerTintColor: themeMode === 'dark' ? '#FFFFFF' : '#1F2937',
+      
+          headerShadowVisible: false,
+          headerShown: true, // Hide default header to use our custom one
+        }}
+      />
+
       <ScrollView className={`flex-1 ${bgColor}`} showsVerticalScrollIndicator={false}>
-        <View className="flex-1 px-6 py-6">
+
+        <View className="flex-1 px-2 py-2">
           {/* Header */}
-          <View className="flex-row items-center mb-6">
-            <TouchableOpacity 
-              className={`w-10 h-10 rounded-full ${cardBgColor} items-center justify-center mr-4`} 
-              onPress={() => router.back()}
-            >
-              <Ionicons 
-                name="arrow-back" 
-                size={20} 
-                color={themeMode === 'light' ? '#111827' : '#FFFFFF'} 
-              />
-            </TouchableOpacity>
-            <Text className={`text-2xl font-bold ${textColor}`}>
-              Progress & Analysis
-            </Text>
-          </View>
 
           {/* Overview Stats */}
           <View className={`${cardBgColor} rounded-2xl p-6 mb-6 shadow-sm`}>
@@ -433,7 +432,7 @@ export const ProgressAnalysisScreen: React.FC = () => {
           </View>
 
           {/* Quick Actions */}
-          <View className="mb-6">
+          {/* <View className="mb-6">
             <Text className={`text-lg font-bold ${textColor} mb-4`}>
               Quick Actions
             </Text>
@@ -467,8 +466,9 @@ export const ProgressAnalysisScreen: React.FC = () => {
 
               <TouchableOpacity 
                 className={`${cardBgColor} rounded-xl p-4 flex-row items-center shadow-sm`}
-                onPress={() => {/* Export data */}}
-              >
+                onPress={() => {/* Export data */}
+            {/*
+              </View>
                 <View className="w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/20 items-center justify-center mr-4">
                   <Ionicons 
                     name="download-outline" 
@@ -491,7 +491,7 @@ export const ProgressAnalysisScreen: React.FC = () => {
                 />
               </TouchableOpacity>
             </View>
-          </View>
+          </View> */}
         </View>
       </ScrollView>
     </SafeAreaView>

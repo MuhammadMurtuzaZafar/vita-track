@@ -6,7 +6,7 @@ import { useLanguageStore, Language } from '../../core/store/languageStore';
 import { saveTheme, saveLanguage } from '../../core/utils/storage';
 import { Button } from '../components/common/Button';
 import { useAuth } from '../../core/context/AuthContext';
-import { useRouter } from 'expo-router';
+import { useRouter ,Stack} from 'expo-router';
 import { Ionicons, MaterialIcons, FontAwesome } from '@expo/vector-icons';
 import Icon from 'react-native-vector-icons/Ionicons';
 
@@ -117,15 +117,19 @@ export const SettingsScreen: React.FC = () => {
 
       
       <View className="flex-1 p-6 ">
-        <View className='flex-row items-center mb-8'>
-        <TouchableOpacity className={`w-10 h-10 rounded-full ${cardBgColor} items-center justify-center`} onPress={() => router.back()}>
-                  <Icon name="arrow-back" size={20} color={themeMode === 'light' ? '#111827' : '#FFFFFF'} />
-        </TouchableOpacity>
-        <Text className={`text-2xl font-bold  ${textColor} ml-4`}>
-          {t('common.settings')}
-        </Text>
-        </View>
       
+          <Stack.Screen
+        options={{
+          title: 'Settings',
+          headerStyle: {
+            backgroundColor: themeMode === 'dark' ? '#363d35' : '#F3F4F6',
+          },
+          headerTintColor: themeMode === 'dark' ? '#FFFFFF' : '#1F2937',
+          headerShadowVisible: false,
+          headerShown: true, // Hide default header to use our custom one
+        }}
+      />
+
         
         {/* Profile Section */}
         <View className="items-center mb-8">

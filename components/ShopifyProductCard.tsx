@@ -13,6 +13,16 @@ export default function ShopifyProductCard({ product }: ProductCardProps) {
   const imageUrl = product.images.edges.length > 0 
     ? product.images.edges[0].node.url 
     : 'https://via.placeholder.com/400';
+
+  // Card background color based on theme
+  let cardBgColor = '';
+  if (themeMode === 'light') {
+    cardBgColor = 'bg-gradient-to-br from-white via-[#f0f4f8] to-[#e3e9f3]';
+  } else if (themeMode === 'dark') {
+    cardBgColor = 'bg-gradient-to-br from-[#232a23] via-[#363d35] to-[#222a22]';
+  } else {
+    cardBgColor = 'bg-gradient-to-br from-[#232a2d] via-[#2a2a35] to-[#1a1f2a]';
+  }
   
   const price = product.priceRange.minVariantPrice.amount;
   const currency = product.priceRange.minVariantPrice.currencyCode;
@@ -31,15 +41,19 @@ export default function ShopifyProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Pressable 
-      className={`bg-white dark:bg-[#1F2023] rounded-2xl mx-4 mb-6 overflow-hidden shadow-md`}
+<Pressable 
+  className={`${cardBgColor} rounded-xl
+  mx-4 ml-4 mr-4 mb-4 overflow-hidden shadow-lg border
+   border-gray-200 dark:border-[#2a2a2a]
+   max-w-[400px] w-full self-center`}
+
       onPress={handlePress}
       style={{
-        elevation: 3, // Android shadow
+        elevation: 6, // Stronger Android shadow
       }}
     >
       {/* Image container with fixed aspect ratio */}
-      <View className="w-full aspect-[4/3] bg-white dark:bg-black">
+      <View className="w-full aspect-[6/3] bg-white">
         <Image
           source={{ uri: imageUrl }}
           className="w-full h-full"
@@ -50,7 +64,7 @@ export default function ShopifyProductCard({ product }: ProductCardProps) {
       </View>
       
       {/* Product information */}
-      <View className="p-4">
+      <View className="p-3 md:p-4">
         <Text className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1" numberOfLines={2}>
           {product.title}
         </Text>
