@@ -1,50 +1,63 @@
-# Welcome to your Expo app 👋
+# Vita Track
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile app starter built with Expo, TypeScript and NativeWind. It covers the app shell most mobile products need first: splash and onboarding, phone based sign in, a home screen, and settings with language and theme switching.
 
-## Get started
+> Status: UI and app structure only. Authentication is mocked (no backend), so this is a base to build on, not a finished product.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Splash screen and onboarding flow
+- Sign in and sign up with a phone number input and a 6 digit verification code screen
+- Mock auth context (`AuthContext`) with `sendVerificationCode`, `verifyCode` and `signOut`, ready to be wired to a real SMS or backend provider
+- Settings screen with language selector (i18next) and light, dark or system theme switcher
+- Global state with Zustand (language and theme stores) and persisted storage with AsyncStorage
+- File based routing with Expo Router, styling with NativeWind (Tailwind CSS)
+- Reusable components: Button, TextInput, PhoneInput, VerificationCodeInput, ThemeSwitcher, LanguageSelector
 
-2. Start the app
+## Tech stack
 
-   ```bash
-   npx expo start
-   ```
+| Area | Tools |
+|---|---|
+| Framework | Expo 53, React Native 0.79, React 19 |
+| Language | TypeScript |
+| Routing | Expo Router, React Navigation |
+| Styling | NativeWind, Tailwind CSS |
+| State | Zustand, AsyncStorage |
+| i18n | i18next, react-i18next |
 
-In the output, you'll find options to open the app in a
+## Getting started
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requires Node.js 18+ and the Expo tooling.
 
 ```bash
-npm run reset-project
+git clone https://github.com/MuhammadMurtuzaZafar/vita-track.git
+cd vita-track
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then press `a` for an Android emulator, `i` for the iOS simulator, or `w` for web. You can also scan the QR code with Expo Go.
 
-## Learn more
+### Demo sign in
 
-To learn more about developing your project with Expo, look at the following resources:
+Authentication is mocked. Enter any phone number and use the verification code `123456`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project structure
 
-## Join the community
+```
+app/                 Expo Router routes (auth, onboarding, home, settings)
+src/core/            Auth context, i18n, stores, theme and storage helpers
+src/presentation/    Screens and common UI components
+components/          Shared themed components
+constants/           Colors, icons and images
+```
 
-Join our community of developers creating universal apps.
+## Roadmap
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Replace the mock auth with a real phone verification provider
+- Add the actual health tracking features behind the home screen
+- Add more languages to the i18n resources
+
+## Author
+
+Muhammad Murtuza, Senior AI Engineer. [LinkedIn](https://www.linkedin.com/in/muhammad-murtuza/) | [GitHub](https://github.com/MuhammadMurtuzaZafar)
